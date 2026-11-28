@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@BizTraktor полеты 2026 · статистика</title>
+<meta name="description" content="Статистика перелётов: страны, города и дни в каждой стране.">
+<style>
+  /* VOICE: travel logbook at night; same world as the globe page.
+     IDEA: a passport-stamp ledger: one row per month, one square per day, coloured by where I slept.
+     PICTURE: the year calendar strip is the hero; tables below.
+     COLOUR/TYPE: deep navy ground, amber accent, one hue per country; system sans + mono numbers.
+     LAYOUT: header, KPI row, calendar, two tables side by side, stacking on phones. */
+  :root{--bg:#070d1c;--panel:#0d1630;--line:rgba(140,160,210,.16);--text:#e8ecf6;--muted:#8c97b4;--accent:#ffb547}
+  *{box-sizing:border-box;min-width:0}
+  html{background:#070d1c}
+  body{margin:0;background:radial-gradient(ellipse 120% 60% at 30% 0%,#13213f 0%,#070d1c 70%) no-repeat;color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+  .mono,td.num,.kpi .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+  header{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:15px;margin-top:6px}
+  .nav{display:flex;gap:8px;align-items:center}
+  .nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--panel)}
+  .nav a:hover{border-color:var(--accent);color:var(--accent)}
+  .langs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .langs button{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
+  .langs button.on{background:var(--accent);color:#1a1205}
+  .langs button:focus-visible{outline:2px solid var(--accent)}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:28px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi .v{font-size:clamp(24px,3vw,34px);line-height:1;white-space:nowrap}
+  .kpi.hero .v{color:var(--accent)}
+  .kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
+
+  h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .note{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+
+  .cal{overflow-x:auto;padding-bottom:4px}
+  .calgrid{display:grid;grid-template-columns:44px repeat(31,minmax(18px,1fr));gap:3px;min-width:720px}
+  .calgrid .m{font-size:12px;color:var(--muted);align-self:center}
+  .calgrid .h{font-size:10px;color:#56607d;text-align:center}
+  .d{aspect-ratio:1;border-radius:4px;background:#121b36;position:relative}
+  .d.x{background:transparent}
+  .d.fly{outline:1px solid rgba(255,255,255,.55);outline-offset:-1px}
+  .d.fut{background:#0c1328;opacity:.6}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .legend b{color:var(--text);font-weight:600}
+
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+  th.num,td.num{text-align:right}
+  th[aria-sort]::after{content:" ↓";color:var(--accent)}
+  td{padding:9px 8px;border-bottom:1px solid rgba(140,160,210,.07);vertical-align:middle}
+  td.num{white-space:nowrap}
+  .cn{display:flex;align-items:center;gap:8px}
+  .cn i{width:10px;height:10px;border-radius:3px;flex:none}
+  .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.06);margin-top:5px;overflow:hidden}
+  .bar>div{height:100%;border-radius:3px}
+  .cities{font-size:12px;color:var(--muted);margin-top:2px}
+  .tip{position:fixed;pointer-events:none;background:rgba(8,14,30,.96);border:1px solid var(--line);padding:7px 10px;border-radius:8px;font-size:13px;opacity:0;z-index:10;white-space:nowrap}
+  .tip b{display:block}
+  #err{display:none;background:#5a1010;color:#fff;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+  @media(max-width:900px){.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="err"></div>
+  <header>
+    <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+    <div class="nav"><a href="./" id="back"></a>
+      <div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <section class="card">
+    <h2 id="calT"></h2><p class="note" id="calN"></p>
+    <div class="cal"><div class="calgrid" id="cal"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="two">
+    <section class="card"><h2 id="coT"></h2><p class="note" id="coN"></p><div style="overflow-x:auto"><table id="tCountries"></table></div></section>
+    <section class="card"><h2 id="ciT"></h2><p class="note" id="ciN"></p><div style="overflow-x:auto"><table id="tCities"></table></div></section>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+{
+const T={
+ ru:{title:'@BizTraktor полеты <span>2026</span> · статистика',back:'← Карта полётов',
+   days:'дней за границей',countries:'стран',cities:'городов',flights:'перелётов',km:'км в воздухе',
+   calT:'Где я был каждый день',calN:'Каждая клетка — один день. День перелёта отмечен белой рамкой и окрашен в цвета обеих стран. Пересадки не считаются.',
+   coT:'Страны',coN:'Дни в стране: каждый календарный день, когда я там был. День перелёта засчитывается обеим странам.',
+   ciT:'Города',ciN:'Нажмите на заголовок столбца, чтобы отсортировать.',
+   hC:'Страна',hD:'Дней',hV:'Прилётов',hTr:'Пересадок',hCi:'Город',hDep:'Вылетов',home:'дом',other:'другие',
+   sub:(a,b)=>`Период: ${a} — ${b}`,mon:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],loc:'ru-RU'},
+ en:{title:'@BizTraktor flights <span>2026</span> · statistics',back:'← Flight map',
+   days:'days abroad',countries:'countries',cities:'cities',flights:'flights',km:'km in the air',
+   calT:'Where I was each day',calN:'Each square is one day. Flight days have a white outline and carry both countries’ colours. Transfers are not counted.',
+   coT:'Countries',coN:'Days in a country: every calendar day I was there. A flight day counts for both countries.',
+   ciT:'Cities',ciN:'Click a column header to sort.',
+   hC:'Country',hD:'Days',hV:'Arrivals',hTr:'Transfers',hCi:'City',hDep:'Departures',home:'home',other:'others',
+   sub:(a,b)=>`Period: ${a} — ${b}`,mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],loc:'en-GB'}
+};
+const PAL=['#ffb547','#4cc9f0','#f72585','#80ed99','#b388ff','#ff8c42','#5eead4','#ff6b6b','#c6d84a','#64b5f6','#f48fb1','#ffd166'];
+const HOME='#3b4c7e', OTHER='#6f7896';
+let lang='ru'; try{ lang=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'ru') }catch(e){}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const DAY=86400000, iso=t=>new Date(t).toISOString().slice(0,10), utc=d=>Date.parse(d+'T00:00:00Z');
+let S=null, sortC={k:'days',d:-1}, sortCi={k:'days',d:-1};
+
+function compute(D){
+  const AP=D.airports;
+  const FL=D.flights.filter(f=>f.route.every(c=>AP[c])).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const year=+(FL[0]?.date||new Date().toISOString()).slice(0,4);
+  const start=Date.UTC(year,0,1), yearEnd=Date.UTC(year,11,31);
+  const now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const end=Math.min(yearEnd, Math.max(today, start));
+  const days=new Map(); // date -> [{iso, ap}]
+  const put=(t,loc)=>{ const k=iso(t); const a=days.get(k)||[]; if(!a.length||a[a.length-1].ap!==loc.ap) a.push(loc); days.set(k,a); };
+  const locOf=code=>({ap:code, iso:AP[code].iso, city:cityKey(AP[code])});
+  let loc=FL.length?locOf(FL[0].route[0]):null, cur=start;
+  for(const f of FL){
+    const t=utc(f.date); if(t<start) { loc=locOf(f.route[f.route.length-1]); continue; } if(t>end) break;
+    for(let d=cur; d<=t; d+=DAY) put(d,loc);
+    loc=locOf(f.route[f.route.length-1]); put(t,loc); cur=t;
+  }
+  if(loc) for(let d=cur; d<=end; d+=DAY) put(d,loc);
+  const home=FL.length?AP[FL[0].route[0]].iso:null;
+  // countries & cities
+  const C={}, Ci={};
+  const cOf=a=>C[a.iso]||(C[a.iso]={iso:a.iso,en:a.country,ru:a.countryRu||a.country,days:0,arr:0,tr:0,cities:new Map()});
+  const ciOf=a=>{const k=cityKey(a); return Ci[k]||(Ci[k]={k,en:a.city,ru:a.cityRu||a.city,iso:a.iso,cen:a.country,cru:a.countryRu||a.country,days:0,arr:0,dep:0,tr:0});};
+  for(const arr of days.values()){
+    new Set(arr.map(l=>l.iso)).forEach(i=>{ const a=Object.values(AP).find(x=>x.iso===i); cOf(a).days++; });
+    new Set(arr.map(l=>l.city)).forEach(k=>{ const ap=arr.find(l=>l.city===k).ap; ciOf(AP[ap]).days++; });
+  }
+  let km=0;
+  for(const f of FL){
+    const r=f.route, o=AP[r[0]], d=AP[r[r.length-1]];
+    for(let i=0;i<r.length-1;i++) km+=dist(AP[r[i]],AP[r[i+1]]);
+    cOf(d).arr++; ciOf(d).arr++; ciOf(o).dep++;
+    cOf(o).cities.set(cityKey(o),o); cOf(d).cities.set(cityKey(d),d);
+    if(r.length>2){ const v=AP[r[1]]; cOf(v).tr++; ciOf(v).tr++; }
+  }
+  // colours: by days abroad, home fixed
+  const ranked=Object.values(C).filter(c=>c.iso!==home).sort((a,b)=>b.days-a.days);
+  const col={}; ranked.forEach((c,i)=>col[c.iso]=PAL[i]||OTHER); if(home) col[home]=HOME;
+  const abroad=[...days.values()].filter(a=>a.some(l=>l.iso!==home)).length;
+  return {AP,FL,year,start,end,days,home,C,Ci,col,km,abroad};
+}
+const cityKey=a=>a.city+'|'+a.iso;
+const cityName=a=>lang==='ru'?(a.cityRu||a.city):a.city;
+function dist(a,b){const r=Math.PI/180,la=a.lat*r,lb=b.lat*r;return 6371*Math.acos(Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos((b.lon-a.lon)*r)));}
+
+function render(){
+  const L=T[lang], fmt=n=>Math.round(n).toLocaleString(L.loc);
+  document.documentElement.lang=lang;
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('title').innerHTML=L.title; $('back').textContent=L.back;
+  ['calT','calN','coT','coN','ciT','ciN'].forEach(k=>$(k).textContent=L[k]);
+  const dfmt=t=>new Date(t).toLocaleDateString(L.loc,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  $('sub').textContent=L.sub(dfmt(S.start),dfmt(S.end));
+  const cn=c=>lang==='ru'?c.ru:c.en;
+  const nCountries=Object.keys(S.C).length, nCities=Object.keys(S.Ci).length;
+  $('kpis').innerHTML=[[S.abroad,L.days,1],[nCountries,L.countries],[nCities,L.cities],[S.FL.length,L.flights],[fmt(S.km),L.km]]
+    .map(([v,l,h])=>`<div class="kpi${h?' hero':''}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  // calendar
+  let g='<div></div>'+Array.from({length:31},(_,i)=>`<div class="h">${(i+1)%5===0||i===0?i+1:''}</div>`).join('');
+  for(let m=0;m<12;m++){
+    g+=`<div class="m">${L.mon[m]}</div>`;
+    for(let d=1;d<=31;d++){
+      const t=Date.UTC(S.year,m,d);
+      if(new Date(t).getUTCMonth()!==m){ g+='<div class="d x"></div>'; continue; }
+      const k=iso(t), a=S.days.get(k);
+      if(!a){ g+=`<div class="d fut" data-k="${k}"></div>`; continue; }
+      const cs=[...new Set(a.map(l=>l.iso))].map(i=>S.col[i]);
+      const bg=cs.length>1?`linear-gradient(135deg,${cs[0]} 50%,${cs[cs.length-1]} 50%)`:cs[0];
+      g+=`<div class="d${a.length>1?' fly':''}" data-k="${k}" style="background:${bg}"></div>`;
+    }
+  }
+  $('cal').innerHTML=g;
+  const all=Object.values(S.C).sort((a,b)=>b.days-a.days);
+  $('legend').innerHTML=all.map(c=>`<span><i style="background:${S.col[c.iso]}"></i><b>${esc(cn(c))}</b> ${c.days}${c.iso===S.home?' · '+L.home:''}</span>`).join('');
+  // countries table
+  const maxD=Math.max(...all.map(c=>c.days),1);
+  const cs=Object.values(S.C).sort(sorter(sortC,c=>cn(c)));
+  $('tCountries').innerHTML=`<thead><tr>${th('name',L.hC,sortC)}${th('days',L.hD,sortC,1)}${th('arr',L.hV,sortC,1)}${th('tr',L.hTr,sortC,1,'hide-s')}</tr></thead><tbody>`+
+    cs.map(c=>`<tr><td><div class="cn"><i style="background:${S.col[c.iso]}"></i><b>${esc(cn(c))}</b></div>
+      <div class="bar"><div style="width:${c.days/maxD*100}%;background:${S.col[c.iso]}"></div></div>
+      <div class="cities">${esc([...c.cities.values()].map(cityName).join(', '))}</div></td>
+      <td class="num">${c.days}</td><td class="num">${c.arr}</td><td class="num hide-s">${c.tr||''}</td></tr>`).join('')+'</tbody>';
+  const cis=Object.values(S.Ci).sort(sorter(sortCi,c=>lang==='ru'?c.ru:c.en));
+  $('tCities').innerHTML=`<thead><tr>${th('name',L.hCi,sortCi)}${th('days',L.hD,sortCi,1)}${th('arr',L.hV,sortCi,1)}${th('dep',L.hDep,sortCi,1,'hide-s')}${th('tr',L.hTr,sortCi,1,'hide-s')}</tr></thead><tbody>`+
+    cis.map(c=>`<tr><td><div class="cn"><i style="background:${S.col[c.iso]}"></i><b>${esc(lang==='ru'?c.ru:c.en)}</b></div><div class="cities">${esc(lang==='ru'?c.cru:c.cen)}</div></td>
+      <td class="num">${c.days}</td><td class="num">${c.arr}</td><td class="num hide-s">${c.dep}</td><td class="num hide-s">${c.tr||''}</td></tr>`).join('')+'</tbody>';
+  bindSort('tCountries',sortC); bindSort('tCities',sortCi);
+}
+function th(k,label,s,num,cls){ return `<th data-k="${k}" class="${num?'num ':''}${cls||''}"${s.k===k?' aria-sort="'+(s.d<0?'descending':'ascending')+'"':''}>${label}</th>`; }
+function sorter(s,name){ return (a,b)=> s.k==='name' ? s.d*name(a).localeCompare(name(b)) : s.d*(a[s.k]-b[s.k]) || name(a).localeCompare(name(b)); }
+function bindSort(id,s){ $(id).querySelectorAll('th').forEach(h=>h.onclick=()=>{ const k=h.dataset.k; s.d = s.k===k ? -s.d : (k==='name'?1:-1); s.k=k; render(); }); }
+
+// tooltip on calendar
+$('cal').addEventListener('mousemove',e=>{
+  const el=e.target.closest('.d[data-k]'), tip=$('tip');
+  if(!el){ tip.style.opacity=0; return; }
+  const k=el.dataset.k, a=S.days.get(k), L=T[lang];
+  const date=new Date(k+'T00:00:00Z').toLocaleDateString(L.loc,{day:'numeric',month:'long',weekday:'short',timeZone:'UTC'});
+  const where=a?a.map(l=>{ const ap=S.AP[l.ap]; return `${esc(cityName(ap))}, ${esc(lang==='ru'?(ap.countryRu||ap.country):ap.country)}`; }).join(' → '):'—';
+  tip.innerHTML=`<b>${esc(date)}</b>${where}`; tip.style.left=(e.clientX+12)+'px'; tip.style.top=(e.clientY+12)+'px'; tip.style.opacity=1;
+});
+$('cal').addEventListener('mouseleave',()=>$('tip').style.opacity=0);
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('lang',lang)}catch(e){} render(); });
+
+fetch('flights.json?v='+Date.now(),{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(D=>{ S=compute(D); render(); })
+  .catch(e=>{ const b=$('err'); b.style.display='block'; b.textContent='Не удалось загрузить flights.json: '+e.message; });
+}
+</script>
+</body>
+</html>
