@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@BizTraktor полеты 2026 · год в цифрах</title>
+<meta name="description" content="Год в перелётах: сколько раз вокруг Земли, как далеко до Луны, сколько лет пешком.">
+<style>
+  /* VOICE: a travel year-in-review — playful facts, calm night palette shared with the globe page.
+     IDEA: a scrolling logbook; one big fact per band, each with its own small picture.
+     PICTURE: orbit rings, Earth→Moon track, time-zone ribbon, walking bars, landmark photo cards.
+     COLOUR/TYPE: deep navy ground, amber accent, cyan for space; system sans, mono for numbers.
+     LAYOUT: full-width bands, content ≤1100px, text left + picture right, stacking under 760px. */
+  :root{--bg:#070d1c;--band:#0a1328;--panel:#0f1a36;--line:rgba(140,160,210,.16);--text:#e8ecf6;--muted:#97a2bf;--accent:#ffb547;--sky:#5ec8f2}
+  *{box-sizing:border-box;min-width:0}
+  html{background:var(--bg)}
+  body{margin:0;color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+  a{color:var(--accent)}
+  .n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .band{padding:clamp(40px,7vw,88px) max(5vw,16px)}
+  .band:nth-of-type(even){background:var(--band)}
+  .in{max-width:1100px;margin:0 auto}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+  .kicker{font-size:15px;color:var(--muted);margin:0 0 6px}
+  .big{font-size:clamp(44px,8vw,92px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0}
+  .big em{font-style:normal;color:var(--accent)}
+  h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+  h2 em{font-style:normal;color:var(--accent)}
+  p.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0}
+  p.lead b{color:var(--text)}
+
+  /* hero */
+  .hero{background:radial-gradient(ellipse 80% 90% at 70% 10%,#18295a 0%,#070d1c 70%)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(32px,6vw,72px)}
+  .brand{font-weight:800;font-size:18px}
+  .brand span{color:var(--accent)}
+  .nav{display:flex;gap:8px;align-items:center}
+  .nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--panel)}
+  .nav a:hover{border-color:var(--accent);color:var(--accent)}
+  .langs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .langs button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+  .langs button.on{background:var(--accent);color:#1a1205}
+  .langs button:focus-visible{outline:2px solid var(--accent)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:17px;color:var(--muted)}
+  .facts b{color:var(--text);font-size:24px;margin-right:6px}
+
+  /* pictures */
+  .pic{width:100%;height:auto;display:block}
+  .track{position:relative;height:120px}
+  .moonbar{position:absolute;left:60px;right:60px;top:58px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
+  .moonbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--sky))}
+  .ball{position:absolute;top:30px;width:60px;height:60px;border-radius:50%}
+  .earth{left:0;background:radial-gradient(circle at 35% 35%,#6fb7ff,#1d4e9c 60%,#0c2a5c)}
+  .moon{right:0;background:radial-gradient(circle at 35% 35%,#f1f1f1,#a9a9b3 60%,#6c6c78)}
+  .plane{position:absolute;top:44px;width:32px;height:32px;margin-left:-16px;color:#fff}
+  .tlabel{position:absolute;top:96px;font-size:13px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+
+  .tz{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px;margin-top:6px}
+  .tz div{height:54px;border-radius:5px;background:rgba(255,255,255,.06);position:relative}
+  .tz div.on{background:var(--accent)}
+  .tz div.home{background:var(--sky)}
+  .tzl{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px;font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+  .tzc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:14px;color:var(--muted)}
+  .tzc b{color:var(--text)}
+
+  .walk{display:grid;gap:10px}
+  .w{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center}
+  .w img,.w .ph{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--panel)}
+  .w .nm{font-weight:700;font-size:16px}
+  .w .nm a{color:var(--text);text-decoration:none}
+  .w .nm a:hover{color:var(--accent)}
+  .w .nm span{color:var(--muted);font-weight:400;font-size:14px}
+  .w .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+  .w .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+  .w .d{font-size:15px;text-align:right}
+  .w .d small{display:block;color:var(--muted);font-size:12px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:28px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card .img{aspect-ratio:4/3;background:#13204a center/cover no-repeat;position:relative}
+  .card .img span{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(6,10,22,.75);padding:3px 8px;border-radius:6px;color:#dfe5f3}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card h3{margin:0;font-size:19px}
+  .card .meta{font-size:14px;color:var(--muted)}
+  .card .meta b{color:var(--text)}
+  .card .wk{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:28px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .tile .v{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1;color:var(--accent)}
+  .tile .l{margin-top:8px;color:var(--muted);font-size:15px}
+
+  .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+  .rec .tile .v{font-size:28px;color:var(--text)}
+  .rec .tile .k{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+  .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:10px}
+  .months div{background:#2c3b66;border-radius:5px 5px 0 0;position:relative}
+  .months div.max{background:var(--accent)}
+  .months div b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--text);font-weight:600}
+  .ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+  .compass{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto}
+  .compass .c{position:absolute;text-align:center;width:44%}
+  .compass .c b{display:block;font-size:18px}
+  .compass .c span{font-size:13px;color:var(--muted)}
+  .compass .c small{display:block;font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+
+  .split{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:24px}
+  .split div{display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap}
+  .dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(16px,1fr));gap:5px;margin-top:20px;max-width:620px}
+  .dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1)}
+  .dots i.on{background:var(--accent)}
+
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:28px}
+  .badge{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .badge svg{width:52px;height:52px;flex:none}
+  .badge b{display:block;font-size:16px}
+  .badge span{font-size:13px;color:var(--muted)}
+  .badge.off{opacity:.45}
+  .badge.off svg{filter:grayscale(1)}
+
+  details{margin-top:8px}
+  summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+  th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid rgba(140,160,210,.07)}
+  th.r,td.r{text-align:right}
+  .scroll{overflow-x:auto}
+  footer{padding:32px max(5vw,16px);color:var(--muted);font-size:13px;text-align:center}
+  #err{display:none;background:#5a1010;color:#fff;padding:12px 16px;border-radius:10px;margin:16px}
+  @media(max-width:760px){.row{grid-template-columns:1fr}.tz div{height:36px}.tzl span:nth-child(odd){visibility:hidden}.w{grid-template-columns:44px minmax(0,1fr) auto}.w img,.w .ph{width:44px;height:44px}}
+  @media(prefers-reduced-motion:no-preference){.grow{transition:width 1.2s cubic-bezier(.2,.7,.2,1)}}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>
+{
+const pl=(n,a,b,c)=>{n=Math.abs(Math.round(n));const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c;};
+const T={
+ ru:{brand:'@BizTraktor полеты <span>2026</span>',map:'← Карта полётов',kick:'Мой год в небе',km:'км',
+   facts:(f,c,ci,d)=>[[f,pl(f,'перелёт','перелёта','перелётов')],[c,pl(c,'страна','страны','стран')],[ci,pl(ci,'город','города','городов')],[d,pl(d,'день','дня','дней')+' за границей']],
+   eqK:'Вокруг Земли',eqH:n=>`<em>${n}</em> раза вокруг экватора`,eqP:(km,eq)=>`Длина экватора — <b>40 075 км</b>. Если сложить все перелёты в одну линию, она обернёт Землю ${eq} раза.`,
+   moK:'До Луны',moH:p=>`<em>${p}%</em> пути до Луны`,moP:(left,eta)=>`До Луны в среднем <b>384 400 км</b>. Осталось <b>${left} км</b>${eta?` — в таком темпе это ещё ${eta}`:''}.`,earth:'Земля',moonL:'Луна',
+   skyK:'Время в небе',skyH:d=>`<em>${d}</em> суток в воздухе`,skyP:(h,f)=>`Примерно <b>${h} часов</b> полёта (считая крейсерскую скорость 800 км/ч и полчаса на взлёт и посадку). Это <b>${f} фильмов</b> на бортовом экране.`,
+   wkK:'Пешком',wkH:y=>`<em>${y}</em> лет пешком`,wkP:(y2)=>`Если идти по 40 км в день без выходных. Без сна и остановок — <b>${y2} года</b>. А вот сколько идти от дома до каждого города:`,days:'дн.',walkTo:'пешком',
+   tzK:'Часовые пояса',tzH:n=>`<em>${n}</em> ${pl(n,'часовой пояс','часовых пояса','часовых поясов')}`,tzP:(h,d)=>`Стрелки часов за год переводились на <b>${h} часов</b> — это почти <b>${d} суток</b> джетлага.`,home:'дом',
+   rcK:'Рекорды года',longest:'Самый длинный перелёт',shortest:'Самый короткий перелёт',topAp:'Любимый аэропорт',times:n=>pl(n,'раз','раза','раз'),busy:'Самый «лётный» месяц',flightsN:n=>pl(n,'перелёт','перелёта','перелётов'),
+   moK2:'По месяцам',mon:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],
+   cpK:'Компас года',cpH:'Крайние точки',cpP:(w,e,we,n,s,ns)=>`С запада на восток: <b>${w} — ${e}</b>, ${we} км по прямой. С севера на юг: <b>${n} — ${s}</b>, ${ns} км.`,N:'Север',S:'Юг',E:'Восток',W:'Запад',south:'южнее экватора',
+   msK:'Привычными мерками',msH:'Это как…',marathons:'марафонов подряд',transsib:'поездок по Транссибу Москва — Владивосток',car:'суток за рулём без остановок (90 км/ч)',iss:'оборотов МКС вокруг Земли',diam:'диаметров Земли',
+   abK:'Дома и в пути',abH:p=>`<em>${p}</em> года за границей`,abP:(a,t)=>`${a} дней из ${t} — за пределами дома.`,abroad:'за границей',athome:'дома',
+   wdK:'Карта мира',wdH:(n,p)=>`<em>${n}</em> стран из 195 — <em>${p}%</em> мира`,wdP:'Каждая точка — одна страна мира. Закрашены те, где я побывал. Ниже — каждая страна и то, чем она знаменита.',
+   cdays:n=>pl(n,'день','дня','дней'),transit:'пересадка',ccities:'Города',wiki:'Википедия →',photo:'Фото: Википедия',
+   bgK:'Достижения',bgH:'Значки года',
+   bad:{cont:n=>[`${n} ${pl(n,'континент','континента','континентов')}`,'Европа, Азия, Африка…'],south:['Южное полушарие','Пересёк экватор'],tz:n=>[`${n} ${pl(n,'часовой пояс','часовых пояса','часовых поясов')}`,'Жизнь в разном времени'],
+     k100:['Клуб 100 000 км','Больше 100 тысяч км за год'],f50:['50+ перелётов','Почти каждую неделю в небе'],d100:['100+ дней в пути','Больше трёх месяцев за границей'],
+     moon:['До Луны','384 400 км — ещё впереди'],six:['Все континенты','Осталось открыть ещё несколько'],eq10:['10 экваторов','400 000 км — цель на будущее']},
+   more:'Подробно: все страны и города',tC:'Страна',tCi:'Город',tD:'Дней',tA:'Прилётов',tKm:'Пешком из дома',
+   foot:'Расстояния — по прямой между аэропортами. Фотографии и описания — из Википедии.',loc:'ru-RU',
+   eta:(m)=>m<12?`${m} ${pl(m,'месяц','месяца','месяцев')}`:`${(m/12).toFixed(1).replace('.',',')} года`},
+ en:{brand:'@BizTraktor flights <span>2026</span>',map:'← Flight map',kick:'My year in the air',km:'km',
+   facts:(f,c,ci,d)=>[[f,'flights'],[c,'countries'],[ci,'cities'],[d,'days abroad']],
+   eqK:'Around the Earth',eqH:n=>`<em>${n}</em> times around the equator`,eqP:(km,eq)=>`The equator is <b>40,075 km</b> long. Laid end to end, all my flights would wrap the planet ${eq} times.`,
+   moK:'To the Moon',moH:p=>`<em>${p}%</em> of the way to the Moon`,moP:(left,eta)=>`The Moon is <b>384,400 km</b> away on average. <b>${left} km</b> to go${eta?` — about ${eta} at this pace`:''}.`,earth:'Earth',moonL:'Moon',
+   skyK:'Time in the sky',skyH:d=>`<em>${d}</em> days in the air`,skyP:(h,f)=>`About <b>${h} hours</b> of flying (at 800 km/h cruise plus half an hour per take-off and landing). That is <b>${f} in-flight movies</b>.`,
+   wkK:'On foot',wkH:y=>`<em>${y}</em> years on foot`,wkP:(y2)=>`Walking 40 km a day, every day. Without sleep or stops — <b>${y2} years</b>. And here is how long it would take to walk from home to each city:`,days:'days',walkTo:'on foot',
+   tzK:'Time zones',tzH:n=>`<em>${n}</em> time zones`,tzP:(h,d)=>`My watch moved by <b>${h} hours</b> over the year — almost <b>${d} days</b> of jet lag.`,home:'home',
+   rcK:'Records of the year',longest:'Longest flight',shortest:'Shortest flight',topAp:'Favourite airport',times:n=>n===1?'time':'times',busy:'Busiest month',flightsN:n=>n===1?'flight':'flights',
+   moK2:'By month',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+   cpK:'Compass of the year',cpH:'Extreme points',cpP:(w,e,we,n,s,ns)=>`West to east: <b>${w} — ${e}</b>, ${we} km as the crow flies. North to south: <b>${n} — ${s}</b>, ${ns} km.`,N:'North',S:'South',E:'East',W:'West',south:'south of the equator',
+   msK:'In familiar terms',msH:'That is like…',marathons:'marathons in a row',transsib:'Trans-Siberian trips Moscow — Vladivostok',car:'days of non-stop driving (90 km/h)',iss:'ISS orbits around the Earth',diam:'Earth diameters',
+   abK:'Home and away',abH:p=>`<em>${p}</em> of the year abroad`,abP:(a,t)=>`${a} of ${t} days away from home.`,abroad:'abroad',athome:'home',
+   wdK:'World map',wdH:(n,p)=>`<em>${n}</em> of 195 countries — <em>${p}%</em> of the world`,wdP:'Each dot is one country of the world; mine are lit up. Below — every country and what it is famous for.',
+   cdays:n=>n===1?'day':'days',transit:'transfer',ccities:'Cities',wiki:'Wikipedia →',photo:'Photo: Wikipedia',
+   bgK:'Achievements',bgH:'Badges of the year',
+   bad:{cont:n=>[`${n} continents`,`Visited ${n} continents`],south:['Southern Hemisphere','Crossed the equator'],tz:n=>[`${n} time zones`,'Living across the clock'],
+     k100:['100,000 km club','Over 100k km in a year'],f50:['50+ flights','Almost every week in the air'],d100:['100+ days away','More than three months abroad'],
+     moon:['To the Moon','384,400 km — still ahead'],six:['All continents','A few more to go'],eq10:['10 equators','400,000 km — a goal for the future']},
+   more:'Details: all countries and cities',tC:'Country',tCi:'City',tD:'Days',tA:'Arrivals',tKm:'Walk from home',
+   foot:'Distances are straight lines between airports. Photos and descriptions come from Wikipedia.',loc:'en-GB',
+   eta:(m)=>m<12?`${m} months`:`${(m/12).toFixed(1)} years`}
+};
+let lang='ru'; try{ lang=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'ru') }catch(e){}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const DAY=86400000, isoD=t=>new Date(t).toISOString().slice(0,10), utc=d=>Date.parse(d+'T00:00:00Z');
+let S=null, D=null, WIKI={};
+
+// ---------- compute ----------
+function dist(a,b){const r=Math.PI/180,la=a.lat*r,lb=b.lat*r;return 6371*Math.acos(Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos((b.lon-a.lon)*r)));}
+function tzOffset(tz,date){
+  try{ const s=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(new Date(date+'T12:00:00Z')).find(p=>p.type==='timeZoneName').value;
+    const m=s.match(/GMT([+-])(\d+)(?::(\d+))?/); return m ? (m[1]==='-'?-1:1)*(+m[2]+(+m[3]||0)/60) : 0; }catch(e){ return null; }
+}
+function continent(a){
+  const z=(a.tz||'').split('/')[0];
+  if(z==='America') return a.lat<12?'SA':'NA';
+  return {Europe:'EU',Asia:'AS',Africa:'AF',Australia:'OC',Pacific:'OC',Indian:'AS',Atlantic:'EU',Antarctica:'AN'}[z]||null;
+}
+function compute(){
+  const AP=D.airports;
+  const FL=D.flights.filter(f=>f.route.every(c=>AP[c])).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const legs=[]; FL.forEach(f=>{ for(let i=0;i<f.route.length-1;i++) legs.push({a:f.route[i],b:f.route[i+1],d:dist(AP[f.route[i]],AP[f.route[i+1]]),date:f.date}); });
+  const km=legs.reduce((s,l)=>s+l.d,0);
+  const year=+(FL[0]?.date||new Date().toISOString()).slice(0,4);
+  const start=Date.UTC(year,0,1), now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const end=Math.min(Date.UTC(year,11,31), Math.max(today,start));
+  const homeAp=FL[0]?.route[0], home=homeAp?AP[homeAp].iso:null;
+  // days per country / city
+  const days=new Map(); const put=(t,ap)=>{ const k=isoD(t), arr=days.get(k)||[]; if(arr[arr.length-1]!==ap) arr.push(ap); days.set(k,arr); };
+  let loc=homeAp, cur=start;
+  for(const f of FL){ const t=utc(f.date); if(t<start){loc=f.route[f.route.length-1];continue;} if(t>end) break;
+    for(let d=cur;d<=t;d+=DAY) put(d,loc); loc=f.route[f.route.length-1]; put(t,loc); cur=t; }
+  if(loc) for(let d=cur;d<=end;d+=DAY) put(d,loc);
+  const C={}, Ci={};
+  const cOf=iso=>C[iso]||(C[iso]={iso,days:0,arr:0,cities:new Map()});
+  const ciKey=a=>a.city+'|'+a.iso;
+  const ciOf=(code)=>{const a=AP[code],k=ciKey(a); return Ci[k]||(Ci[k]={k,code,a,days:0,arr:0});};
+  let abroad=0;
+  for(const arr of days.values()){
+    const isos=new Set(arr.map(c=>AP[c].iso)); isos.forEach(i=>cOf(i).days++);
+    new Set(arr.map(c=>ciKey(AP[c]))).forEach(k=>{ const c=arr.find(x=>ciKey(AP[x])===k); ciOf(c).days++; });
+    if([...isos].some(i=>i!==home)) abroad++;
+  }
+  FL.forEach(f=>{ const o=f.route[0], d=f.route[f.route.length-1]; cOf(AP[d].iso).arr++; ciOf(d).arr++;
+    f.route.forEach(c=>{ cOf(AP[c].iso).cities.set(ciKey(AP[c]),c); ciOf(c); }); });
+  // time zones
+  const offs=new Set(); let shift=0;
+  legs.forEach(l=>{ const A=AP[l.a],B=AP[l.b]; if(!A.tz||!B.tz) return; const oa=tzOffset(A.tz,l.date), ob=tzOffset(B.tz,l.date); if(oa==null||ob==null) return; offs.add(oa); offs.add(ob); shift+=Math.abs(ob-oa); });
+  const homeOff = homeAp&&AP[homeAp].tz ? tzOffset(AP[homeAp].tz, FL[0].date) : null;
+  // records
+  const sorted=[...legs].sort((a,b)=>b.d-a.d);
+  const apCount={}; FL.forEach(f=>f.route.forEach(c=>apCount[c]=(apCount[c]||0)+1));
+  const topAp=Object.entries(apCount).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const months=Array(12).fill(0); FL.forEach(f=>months[+f.date.slice(5,7)-1]++);
+  const used=[...new Set(FL.flatMap(f=>f.route))];
+  const ext=(k,fn)=>used.reduce((best,c)=>best==null||fn(AP[c][k],AP[best][k])?c:best,null);
+  const conts=new Set(used.map(c=>continent(AP[c])).filter(Boolean));
+  // walking from home to each destination city
+  const dest=new Map(); FL.forEach(f=>{ const c=f.route[f.route.length-1]; const a=AP[c]; if(a.iso===home && homeAp && a.city===AP[homeAp].city) return; dest.set(ciKey(a),c); });
+  const walks=[...dest.values()].map(c=>({c,d:dist(AP[homeAp],AP[c])})).sort((a,b)=>a.d-b.d);
+  const elapsedDays=(end-start)/DAY+1;
+  return {AP,FL,legs,km,year,start,end,home,homeAp,C,Ci,abroad,total:days.size,offs:[...offs].sort((a,b)=>a-b),shift,homeOff,sorted,topAp,apCount,months,
+    N:ext('lat',(a,b)=>a>b),Sx:ext('lat',(a,b)=>a<b),E:ext('lon',(a,b)=>a>b),W:ext('lon',(a,b)=>a<b),conts,walks,elapsedDays};
+}
+
+// ---------- Wikipedia ----------
+function wikiTitlesNeeded(){
+  const t=new Set();
+  Object.keys(S.C).forEach(i=>{ const c=D.countries?.[i]; t.add((c&&c.wiki)||countryName(i,'ru')); });
+  S.walks.forEach(w=>{ const a=S.AP[w.c]; t.add(a.wiki||a.cityRu||a.city); });
+  return [...t].filter(Boolean);
+}
+async function loadWiki(){
+  const titles=wikiTitlesNeeded();
+  for(let i=0;i<titles.length;i+=40){
+    const q=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',prop:'pageimages|info|langlinks',inprop:'url',pithumbsize:'640',lllang:'en',lllimit:'max',titles:titles.slice(i,i+40).join('|')});
+    try{
+      const j=await (await fetch('https://ru.wikipedia.org/w/api.php?'+q)).json();
+      const map={}; (j.query.normalized||[]).forEach(r=>map[r.to]=r.from); (j.query.redirects||[]).forEach(r=>map[r.to]=map[r.from]||r.from);
+      Object.values(j.query.pages||{}).forEach(p=>{ if(p.missing!==undefined) return; const en=(p.langlinks||[])[0];
+        WIKI[map[p.title]||p.title]={img:p.thumbnail?.source||'',url:p.fullurl,title:p.title,enTitle:en?en['*']:'',en:en?`https://en.wikipedia.org/wiki/${encodeURIComponent(en['*'].replace(/ /g,'_'))}`:''}; });
+    }catch(e){ /* photos are optional */ }
+  }
+  renderWikiBits();
+}
+function wikiFor(title){ return WIKI[title]||null; }
+function renderWikiBits(){
+  document.querySelectorAll('[data-wiki]').forEach(el=>{
+    const w=wikiFor(el.dataset.wiki); if(!w) return;
+    if(el.dataset.kind==='bg' && w.img){ el.style.backgroundImage=`url("${w.img.replace(/"/g,'%22')}")`; }
+    if(el.dataset.kind==='img' && w.img){ const im=document.createElement('img'); im.src=w.img; im.alt=''; im.loading='lazy'; el.replaceWith(im); }
+    if(el.dataset.kind==='link'){ el.href=(lang==='en'&&w.en)||w.url; el.hidden=false; }
+    if(el.dataset.kind==='cap'){ el.textContent=(lang==='en'&&w.enTitle)||w.title; el.hidden=false; }
+  });
+}
+
+// ---------- render ----------
+const countryName=(iso,l)=>{ const c=D.countries?.[iso]; if(c) return l==='ru'?(c.nameRu||c.name):c.name; const a=Object.values(D.airports).find(x=>x.iso===iso); return a?(l==='ru'?(a.countryRu||a.country):a.country):iso; };
+const cityName=a=>lang==='ru'?(a.cityRu||a.city):a.city;
+function render(){
+  const L=T[lang], nf=(n,d=0)=>Number(n).toLocaleString(L.loc,{maximumFractionDigits:d,minimumFractionDigits:d});
+  document.documentElement.lang=lang; document.title=(lang==='ru'?'@BizTraktor полеты ':'@BizTraktor flights ')+S.year;
+  const AP=S.AP, km=S.km, eq=km/40075, moon=km/384400;
+  const perDay=km/S.elapsedDays, left=Math.max(0,384400-km), etaM=perDay>0?Math.ceil(left/perDay/30.4):0;
+  const airH=km/800+0.5*S.legs.length, nC=Object.keys(S.C).length, nCi=Object.keys(S.Ci).length;
+  const facts=L.facts(S.FL.length,nC,nCi,S.abroad).map(([v,l])=>`<span><b class="n">${v}</b>${l}</span>`).join('');
+  const sec=(k,h,p,pic,cls='')=>`<section class="band ${cls}"><div class="in row"><div><p class="kicker">${k}</p><h2>${h}</h2><p class="lead">${p}</p></div><div>${pic}</div></div></section>`;
+
+  // orbit rings picture
+  const full=Math.floor(eq), part=eq-full; let rings='';
+  for(let i=0;i<full;i++) rings+=`<circle cx="160" cy="160" r="${70+i*16}" fill="none" stroke="#ffb547" stroke-opacity="${.35+i*.12}" stroke-width="3"/>`;
+  const rP=70+full*16, circ=2*Math.PI*rP;
+  rings+=`<circle cx="160" cy="160" r="${rP}" fill="none" stroke="#5ec8f2" stroke-width="3" stroke-dasharray="${circ*part} ${circ}" transform="rotate(-90 160 160)"/>`;
+  const orbit=`<svg class="pic" viewBox="0 0 320 320" role="img" aria-label="${eq.toFixed(1)}"><defs><radialGradient id="g" cx=".35" cy=".35"><stop offset="0" stop-color="#6fb7ff"/><stop offset=".6" stop-color="#1d4e9c"/><stop offset="1" stop-color="#0c2a5c"/></radialGradient></defs>${rings}<circle cx="160" cy="160" r="52" fill="url(#g)"/><text x="160" y="168" text-anchor="middle" fill="#fff" font-size="24" font-weight="800" font-family="system-ui">${nf(eq,1)}×</text></svg>`;
+
+  const pct=Math.min(100,moon*100);
+  const moonPic=`<div class="track"><div class="ball earth"></div><div class="moonbar"><i class="grow" style="width:${pct}%"></i></div><div class="ball moon"></div>
+    <svg class="plane" viewBox="0 0 24 24" style="left:calc(60px + (100% - 120px) * ${pct/100})"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
+    <div class="tlabel" style="left:30px">${L.earth}</div><div class="tlabel" style="left:calc(100% - 30px)">${L.moonL}</div></div>`;
+
+  // sky: one block per day
+  const skyDays=airH/24; let sky='<div style="display:flex;flex-wrap:wrap;gap:8px">';
+  for(let i=0;i<Math.ceil(skyDays);i++){ const f=Math.min(1,skyDays-i); sky+=`<div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--sky) ${f*100}%,rgba(255,255,255,.06) ${f*100}%)"></div>`; }
+  sky+='</div>';
+
+  // walking list
+  const maxW=Math.max(...S.walks.map(w=>w.d),1);
+  const walk=`<div class="walk">${S.walks.map(w=>{ const a=AP[w.c], t=a.wiki||a.cityRu||a.city, dd=Math.round(w.d/40);
+    return `<div class="w"><div class="ph" data-wiki="${esc(t)}" data-kind="img"></div>
+      <div><div class="nm"><a data-wiki="${esc(t)}" data-kind="link" target="_blank" rel="noopener" href="#">${esc(cityName(a))}</a> <span>· ${esc(countryName(a.iso,lang))} · ${nf(w.d)} ${L.km}</span></div>
+      <div class="bar"><i class="grow" style="width:${w.d/maxW*100}%"></i></div></div>
+      <div class="d n">${nf(dd)} ${L.days}<small>${L.walkTo}</small></div></div>`; }).join('')}</div>`;
+
+  // time zones
+  const tzCells=[], tzLab=[];
+  for(let o=-12;o<=14;o++){ const on=S.offs.some(x=>Math.floor(x)===o), hm=S.homeOff!=null&&Math.floor(S.homeOff)===o;
+    tzCells.push(`<div class="${hm?'home':on?'on':''}" title="UTC${o>=0?'+':''}${o}"></div>`); tzLab.push(`<span>${o>0?'+':''}${o}</span>`); }
+  const tzByOff={}; S.offs.forEach(o=>tzByOff[o]=[]);
+  Object.values(AP).forEach(a=>{ if(!a.tz) return; const o=tzOffset(a.tz,S.FL[0].date); if(tzByOff[o]&&S.apCount[Object.keys(AP).find(k=>AP[k]===a)]) tzByOff[o].push(cityName(a)); });
+  const tzList=S.offs.map(o=>`<span><b>UTC${o>=0?'+':''}${String(o).replace('.5',':30')}</b> ${esc([...new Set(tzByOff[o])].join(', '))}</span>`).join('');
+  const tzPic=`<div class="tz">${tzCells.join('')}</div><div class="tzl">${tzLab.join('')}</div><div class="tzc">${tzList}</div>`;
+
+  // records
+  const lg=S.sorted[0], sh=S.sorted[S.sorted.length-1], mx=Math.max(...S.months), bm=S.months.indexOf(mx);
+  const legTxt=l=>`${esc(cityName(AP[l.a]))} → ${esc(cityName(AP[l.b]))}`;
+  const recs=`<div class="rec">
+    <div class="tile"><div class="k">${L.longest}</div><div class="v n">${nf(lg.d)} ${L.km}</div><div class="l">${legTxt(lg)}</div></div>
+    <div class="tile"><div class="k">${L.shortest}</div><div class="v n">${nf(sh.d)} ${L.km}</div><div class="l">${legTxt(sh)}</div></div>
+    <div class="tile"><div class="k">${L.topAp}</div><div class="v">${esc(S.topAp[0][0])}</div><div class="l">${S.topAp.map(([c,n])=>`${esc(cityName(AP[c]))} · ${esc(c)} — ${n} ${L.times(n)}`).join('<br>')}</div></div>
+    <div class="tile"><div class="k">${L.busy}</div><div class="v">${L.mon[bm]}</div><div class="l">${mx} ${L.flightsN(mx)}</div></div></div>
+    <p class="kicker" style="margin-top:36px">${L.moK2}</p>
+    <div class="months">${S.months.map(m=>`<div class="${m===mx?'max':''}" style="height:${m/mx*100}%">${m?`<b>${m}</b>`:''}</div>`).join('')}</div>
+    <div class="ml">${L.mon.map(m=>`<span>${m}</span>`).join('')}</div>`;
+
+  // compass
+  const cp=(code,label,style)=>{ const a=AP[code]; return `<div class="c" style="${style}"><small>${label}</small><b>${esc(cityName(a))}</b><span>${nf(Math.abs(a.lat),1)}°${a.lat>=0?'N':'S'} · ${nf(Math.abs(a.lon),1)}°${a.lon>=0?'E':'W'}</span>${a.lat<0?`<span style="display:block;color:var(--sky)">${L.south}</span>`:''}</div>`; };
+  const compass=`<div class="compass"><svg viewBox="0 0 200 200" style="position:absolute;inset:22%;width:56%;height:56%"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.15)"/><circle cx="100" cy="100" r="60" fill="none" stroke="rgba(255,255,255,.08)"/>
+    <path d="M100 8 L114 100 L100 192 L86 100Z" fill="rgba(255,255,255,.12)"/><path d="M100 8 L114 100 L86 100Z" fill="#ffb547"/><path d="M8 100 L100 86 L192 100 L100 114Z" fill="rgba(255,255,255,.12)"/></svg>
+    ${cp(S.N,L.N,'top:0;left:28%')}${cp(S.Sx,L.S,'bottom:0;left:28%')}${cp(S.E,L.E,'right:-4%;top:42%;width:30%')}${cp(S.W,L.W,'left:-4%;top:42%;width:30%')}</div>`;
+
+  // measures
+  const tiles=[[nf(km/42.195),L.marathons],[nf(km/9289,1),L.transsib],[nf(km/90/24),L.car],[nf(km/42670,1),L.iss],[nf(km/12742,1),L.diam]]
+    .map(([v,l])=>`<div class="tile"><div class="v n">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  // home/away
+  const ap=S.abroad/S.total, frac=ap>0.3&&ap<0.37?(lang==='ru'?'Треть':'A third'):`${Math.round(ap*100)}%`;
+  const split=`<div class="split"><div style="width:${ap*100}%;background:var(--accent);color:#1a1205">${S.abroad} ${L.abroad}</div><div style="flex:1;background:rgba(94,200,242,.25)">${S.total-S.abroad} ${L.athome}</div></div>`;
+
+  // world dots + country cards
+  const nCp=Math.round(nC/195*100);
+  let dots='<div class="dots">'; for(let i=0;i<195;i++) dots+=`<i class="${i<nC?'on':''}"></i>`; dots+='</div>';
+  const cs=Object.values(S.C).sort((a,b)=>b.days-a.days);
+  const cards=`<div class="cards">${cs.map(c=>{ const wt=(D.countries?.[c.iso]?.wiki)||countryName(c.iso,'ru');
+    const cities=[...c.cities.values()].map(code=>cityName(AP[code]));
+    return `<article class="card"><div class="img" data-wiki="${esc(wt)}" data-kind="bg"><span data-wiki="${esc(wt)}" data-kind="cap" hidden></span></div>
+      <div class="body"><h3>${esc(countryName(c.iso,lang))}${c.iso===S.home?` <span style="font-size:13px;color:var(--sky)">· ${L.home}</span>`:''}</h3>
+      <div class="meta">${c.days?`<b class="n">${c.days}</b> ${L.cdays(c.days)}`:L.transit} · ${esc(cities.join(', '))}</div>
+      <a class="wk" data-wiki="${esc(wt)}" data-kind="link" target="_blank" rel="noopener" href="#" hidden>${L.wiki}</a></div></article>`; }).join('')}</div>`;
+
+  // badges
+  const B=L.bad, nCont=S.conts.size, south=S.Sx&&AP[S.Sx].lat<0, nTz=S.offs.length;
+  const icon=(c1,c2,inner)=>`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="${c1}"/><circle cx="26" cy="26" r="18" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="3 3"/>${inner}</svg>`;
+  const txt=s=>`<text x="26" y="${s.length>3?30:31}" text-anchor="middle" font-size="${s.length>3?11:14}" font-weight="800" fill="#1a1205" font-family="system-ui">${s}</text>`;
+  const badges=[
+    [nCont>=2,B.cont(nCont),icon('#ffb547','#1a1205',txt(nCont))],
+    [south,B.south,icon('#5ec8f2','#06223a','<path d="M10 26h32" stroke="#06223a" stroke-width="3"/><circle cx="26" cy="34" r="4" fill="#06223a"/>')],
+    [nTz>=3,B.tz(nTz),icon('#b388ff','#2a1450','<path d="M26 14v12l8 5" stroke="#2a1450" stroke-width="3" fill="none" stroke-linecap="round"/>')],
+    [km>=100000,B.k100,icon('#80ed99','#0d3b1c',txt('100K'))],
+    [S.FL.length>=50,B.f50,icon('#ffd166','#4a3500',txt('50+'))],
+    [S.abroad>=100,B.d100,icon('#ff8c42','#4a1d00',txt('100'))],
+    [km>=384400,B.moon,icon('#d9d9e3','#55556a','<circle cx="22" cy="22" r="4" fill="#55556a"/><circle cx="31" cy="31" r="3" fill="#55556a"/>')],
+    [nCont>=6,B.six,icon('#f72585','#3d0019',txt('6'))],
+    [km>=400750,B.eq10,icon('#4cc9f0','#003040',txt('10×'))]
+  ].map(([on,[t,s],ic])=>`<div class="badge ${on?'':'off'}">${ic}<div><b>${t}</b><span>${s}</span></div></div>`).join('');
+
+  // details tables
+  const tC=cs.map(c=>`<tr><td>${esc(countryName(c.iso,lang))}</td><td class="r n">${c.days}</td><td class="r n">${c.arr}</td></tr>`).join('');
+  const tCi=Object.values(S.Ci).sort((a,b)=>b.days-a.days).map(c=>{ const w=S.walks.find(x=>S.AP[x.c].city===c.a.city);
+    return `<tr><td>${esc(cityName(c.a))} <span style="color:var(--muted)">· ${esc(countryName(c.a.iso,lang))}</span></td><td class="r n">${c.days}</td><td class="r n">${c.arr}</td><td class="r n">${w?nf(Math.round(w.d/40))+' '+L.days:'—'}</td></tr>`; }).join('');
+
+  $('app').innerHTML=`
+  <section class="band hero"><div class="in">
+    <div class="top"><div class="brand">${L.brand}</div><div class="nav"><a href="./">${L.map}</a><div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div></div>
+    <p class="kicker">${L.kick}</p><p class="big" style="font-variant-numeric:tabular-nums">${nf(km)} <em>${L.km}</em></p>
+    <div class="facts">${facts}</div></div></section>
+  ${sec(L.eqK,L.eqH(nf(eq,1)),L.eqP(nf(km),nf(eq,1)),orbit)}
+  ${sec(L.moK,L.moH(nf(pct,0)),L.moP(nf(left),left>0&&etaM?L.eta(etaM):''),moonPic)}
+  ${sec(L.skyK,L.skyH(nf(airH/24,1)),L.skyP(nf(airH),nf(airH/2)),sky)}
+  <section class="band"><div class="in"><p class="kicker">${L.wkK}</p><h2>${L.wkH(nf(km/40/365,1))}</h2><p class="lead">${L.wkP(nf(km/5/24/365,1))}</p><div style="margin-top:28px">${walk}</div></div></section>
+  <section class="band"><div class="in"><p class="kicker">${L.tzK}</p><h2>${L.tzH(nTz)}</h2><p class="lead">${L.tzP(nf(S.shift),nf(S.shift/24,1))}</p><div style="margin-top:28px">${tzPic}</div></div></section>
+  <section class="band"><div class="in"><p class="kicker">${L.rcK}</p>${recs}</div></section>
+  ${sec(L.cpK,L.cpH,L.cpP(cityName(AP[S.W]),cityName(AP[S.E]),nf(dist(AP[S.W],AP[S.E])),cityName(AP[S.N]),cityName(AP[S.Sx]),nf(dist(AP[S.N],AP[S.Sx]))),compass)}
+  <section class="band"><div class="in"><p class="kicker">${L.msK}</p><h2>${L.msH}</h2><div class="tiles">${tiles}</div></div></section>
+  <section class="band"><div class="in"><p class="kicker">${L.abK}</p><h2>${L.abH(frac)}</h2><p class="lead">${L.abP(S.abroad,S.total)}</p>${split}</div></section>
+  <section class="band"><div class="in"><p class="kicker">${L.wdK}</p><h2>${L.wdH(nC,nCp)}</h2><p class="lead">${L.wdP}</p>${dots}${cards}</div></section>
+  <section class="band"><div class="in"><p class="kicker">${L.bgK}</p><h2>${L.bgH}</h2><div class="badges">${badges}</div>
+    <details><summary>${L.more}</summary><div class="scroll"><table><thead><tr><th>${L.tC}</th><th class="r">${L.tD}</th><th class="r">${L.tA}</th></tr></thead><tbody>${tC}</tbody></table>
+    <table style="margin-top:24px"><thead><tr><th>${L.tCi}</th><th class="r">${L.tD}</th><th class="r">${L.tA}</th><th class="r">${L.tKm}</th></tr></thead><tbody>${tCi}</tbody></table></div></details></div></section>`;
+  $('foot').textContent=L.foot;
+  document.querySelectorAll('.langs button').forEach(b=>{ b.classList.toggle('on',b.dataset.lang===lang); b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('lang',lang)}catch(e){} render(); }; });
+  renderWikiBits();
+}
+
+fetch('flights.json?v='+Date.now(),{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(d=>{ D=d; S=compute(); render(); loadWiki(); })
+  .catch(e=>{ const b=$('err'); b.style.display='block'; b.textContent='Не удалось загрузить данные: '+e.message; });
+}
+</script>
+</body>
+</html>
