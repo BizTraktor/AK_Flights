@@ -48,7 +48,7 @@
    "lat": 51.0222,
    "lon": 71.4669,
    "tz": "Asia/Almaty",
-   "wiki": "Астана"
+   "wiki": "Мечеть Хазрет Султан"
   },
   "GYD": {
    "city": "Baku",
@@ -132,7 +132,7 @@
    "lat": 25.2532,
    "lon": 55.3657,
    "tz": "Asia/Dubai",
-   "wiki": "Бурдж-Халифа"
+   "wiki": "Дубай"
   },
   "GRO": {
    "city": "Girona",
@@ -920,7 +920,7 @@
   "398": {
    "name": "Kazakhstan",
    "nameRu": "Казахстан",
-   "wiki": "Астана"
+   "wiki": "Чарынский каньон"
   },
   "031": {
    "name": "Azerbaijan",
@@ -940,7 +940,7 @@
   "417": {
    "name": "Kyrgyzstan",
    "nameRu": "Кыргызстан",
-   "wiki": "Иссык-Куль"
+   "wiki": "Сонкёль"
   },
   "818": {
    "name": "Egypt",
@@ -955,7 +955,7 @@
   "784": {
    "name": "United Arab Emirates",
    "nameRu": "ОАЭ",
-   "wiki": "Бурдж-Халифа"
+   "wiki": "Дубай"
   },
   "360": {
    "name": "Indonesia",
