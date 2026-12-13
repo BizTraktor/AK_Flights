@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-11-28T09:19:03.161Z",
+ "updated": "2026-12-13T13:45:00.000Z",
  "airports": {
   "ABV": {
    "city": "Abuja",
@@ -313,6 +313,18 @@
    "lon": 53.0072,
    "tz": "Asia/Ashgabat",
    "wiki": "Туркменбашы"
+  },
+  "ISB": {
+   "city": "Islamabad",
+   "cityRu": "Исламабад",
+   "country": "Pakistan",
+   "countryRu": "Пакистан",
+   "iso": "586",
+   "name": "Islamabad International",
+   "lat": 33.5491,
+   "lon": 72.8256,
+   "tz": "Asia/Karachi",
+   "wiki": "Исламабад"
   }
  },
  "trips": {
@@ -477,6 +489,12 @@
    "titleRu": "Дубай",
    "country": "United Arab Emirates",
    "countryRu": "ОАЭ"
+  },
+  "28": {
+   "title": "Islamabad",
+   "titleRu": "Исламабад",
+   "country": "Pakistan",
+   "countryRu": "Пакистан"
   }
  },
  "flights": [
@@ -899,6 +917,24 @@
     "DXB",
     "SVO"
    ]
+  },
+  {
+   "trip": 28,
+   "date": "2026-12-07",
+   "route": [
+    "SVO",
+    "DXB",
+    "ISB"
+   ]
+  },
+  {
+   "trip": 28,
+   "date": "2026-12-12",
+   "route": [
+    "ISB",
+    "DXB",
+    "SVO"
+   ]
   }
  ],
  "countries": {
@@ -991,6 +1027,11 @@
    "name": "Uzbekistan",
    "nameRu": "Узбекистан",
    "wiki": "Регистан (Самарканд)"
+  },
+  "586": {
+   "name": "Pakistan",
+   "nameRu": "Пакистан",
+   "wiki": "Лахорская крепость"
   }
  }
 }
