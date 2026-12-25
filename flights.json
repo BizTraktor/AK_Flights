@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-13T13:45:00.000Z",
+ "updated": "2026-12-25T17:15:00.000Z",
  "airports": {
   "ABV": {
    "city": "Abuja",
@@ -495,6 +495,12 @@
    "titleRu": "Исламабад",
    "country": "Pakistan",
    "countryRu": "Пакистан"
+  },
+  "29": {
+   "title": "Islamabad – Tashkent",
+   "titleRu": "Исламабад – Ташкент",
+   "country": "Pakistan",
+   "countryRu": "Пакистан"
   }
  },
  "flights": [
@@ -933,6 +939,32 @@
    "route": [
     "ISB",
     "DXB",
+    "SVO"
+   ]
+  },
+  {
+   "trip": 29,
+   "date": "2026-12-21",
+   "route": [
+    "SVO",
+    "DXB",
+    "ISB"
+   ]
+  },
+  {
+   "trip": 29,
+   "date": "2026-12-24",
+   "route": [
+    "ISB",
+    "DXB",
+    "TAS"
+   ]
+  },
+  {
+   "trip": 29,
+   "date": "2026-12-25",
+   "route": [
+    "TAS",
     "SVO"
    ]
   }
